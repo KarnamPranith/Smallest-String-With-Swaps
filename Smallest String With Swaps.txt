@@ -1,0 +1,40 @@
+class Solution:
+    def smallestStringWithSwaps(self, s: str, pairs: list[list[int]]) -> str:
+        parent = list(range(len(s)))
+        rank = [0] * len(s)
+
+        def find(x):
+            if parent[x] != x:
+                parent[x] = find(parent[x])
+            return parent[x]
+
+        def union(a, b):
+            ra = find(a)
+            rb = find(b)
+
+            if ra == rb:
+                return
+
+            if rank[ra] < rank[rb]:
+                parent[ra] = rb
+            elif rank…    # Group characters by connected component
+        groups = {}
+
+        for i in range(len(s)):
+            root = find(i)
+            groups.setdefault(root, []).append(s[i])
+
+        # Sort characters in each component
+        for root in groups:
+            groups[root].sort(reverse=True)
+
+        # Construct smallest string
+        result = []
+
+        for i in range(len(s)):
+            root = find(i)
+            result.append(groups[root].pop())
+
+        return ''.join(result)
+
+        
